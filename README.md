@@ -16,7 +16,7 @@ Un número entra en `docs/` solo cuando el editor general da su ok para ese núm
 3. Leer `docs/numeros/n2-v1/articulos.json` contra el PDF: es el texto del modo de letra grande.
 4. Revisar con `python3 -m http.server -d docs` y subir a `main`.
 
-El número nuevo queda en la portada de la app y los anteriores en "Todos los números". Para corregir uno ya publicado se repite el paso 2 con la misma ficha.
+El número nuevo queda en la portada de la app y los anteriores en "Todos los números". La imagen que se ve al compartir el enlace también cambia sola a la portada del número más nuevo. Para corregir uno ya publicado se repite el paso 2 con la misma ficha.
 
 ## Contador
 La dirección de la implementación va en `docs/config.js`. La clave para ver las lecturas (`#lecturas`) está solo en la planilla, hoja "Clave"; nunca en este repositorio.

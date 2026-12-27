@@ -10,6 +10,7 @@ ese número. Nunca copiar maquetas ni borradores dentro de docs/.
 import argparse, json, pathlib, re, shutil, subprocess, sys, tempfile
 from datetime import date
 from PIL import Image
+from compartir import compartir
 from extraer_texto import articulos
 
 CAMPOS = {"id", "numero", "tema", "periodo", "contenido"}
@@ -64,6 +65,7 @@ ficha.update(paginas=len(pngs), proporcion=round(alto / ancho, 4), pdf=f"Unidos_
              version=version, publicado=(anterior or {}).get("publicado", date.today().isoformat()))
 lista = sorted([n for n in lista if n["id"] != ficha["id"]] + [ficha], key=lambda n: -n["numero"])
 indice.write_text(json.dumps(lista, ensure_ascii=False, indent=1), "utf-8")
+compartir(a.app)
 with open(pathlib.Path(__file__).with_name("registro_publicaciones.txt"), "a", encoding="utf-8") as r:
     r.write(f"{date.today()} · {ficha['id']} v{ficha['version']} · ok: {a.ok}\n")
 print(f"{ficha['id']}: {len(pngs)} páginas. En la app: {', '.join(n['id'] for n in lista)}")
