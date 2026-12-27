@@ -47,6 +47,11 @@ h2{font-size:33px;margin-bottom:16px}
 .contenido strong{display:block;font:700 19px/1.25 "Alegreya Sans",sans-serif}
 .contenido small{display:block;font-size:16px;color:var(--suave)}
 .contenido button:hover strong{color:var(--azul)}
+.proximo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:center}
+#inicio .proximo h2{color:var(--mesa-tinta);font-size:clamp(29px,4vw,46px);margin-bottom:12px}
+.franja{position:absolute;z-index:1;left:0;right:0;top:58%;padding:7px 0 8px;background:#17243f;color:#fff;text-align:center;font:800 21px/1.2 "Alegreya Sans",sans-serif;box-shadow:0 2px 8px #0006}
+.proximo .fecha{font-weight:700;font-size:20px;margin-top:4px}
+.proximo .ejemplar:hover{transform:none}
 .estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 32px}
 .estante>button{text-align:start;max-width:210px;line-height:1.3}
 .estante .ejemplar{margin-bottom:18px;box-shadow:1px 1px 0 var(--canto),3px 2px 0 var(--canto2),4px 3px 0 var(--canto),0 2px 3px #0005,5px 14px 20px #060c2077}
@@ -139,6 +144,7 @@ footer p{max-width:62ch;margin-bottom:8px}
  .ejemplar{width:min(74vw,320px);margin-inline:auto}.estante .ejemplar{width:100%}
  .dicho{text-align:center}.dicho .botones{justify-content:center}h1{margin:6px 0 20px}
  main{gap:52px}#u-contenido{columns:1}.pliego{margin-inline:-8px}
+ .proximo{grid-template-columns:minmax(0,40vw) minmax(0,1fr);gap:26px}.proximo .ejemplar{width:100%}
  .estante{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
  footer{flex-direction:column;align-items:flex-start;gap:18px}
 }

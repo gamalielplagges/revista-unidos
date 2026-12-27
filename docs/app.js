@@ -62,6 +62,19 @@ function pintarInicio() {
   $('sec-contenido').hidden = $('sec-todos').hidden = false;
 }
 
+// Portada anunciada: se ve, pero no se abre. Desaparece sola cuando ese número entra en la lista.
+function pintarProximo(x) {
+  if (!x || numeros.some(n => n.numero >= x.numero)) return;
+  $('x-img').src = 'numeros/' + x.portada;
+  $('x-img').alt = `Portada del N.º ${x.numero}`;
+  $('x-tema').textContent = x.tema;
+  $('x-num').textContent = `N.º ${x.numero} · ${x.periodo}`;
+  const dia = new Date(x.fecha + 'T12:00:00');
+  $('x-fecha').hidden = dia < Date.now() - 432e5;   // pasado el día, ya no se anuncia la fecha
+  $('x-fecha').textContent = 'Se publica el ' + dia.toLocaleDateString('es', {weekday: 'long', day: 'numeric', month: 'long'}).replace(',', '');
+  $('sec-proximo').hidden = false;
+}
+
 /* ---------- Direcciones: #n1-p6, #lecturas ---------- */
 
 function ir(n, p) { location.hash = `${n.id}-p${p}`; }
@@ -588,6 +601,6 @@ $('aviso-contador').hidden = !contador;
 new ResizeObserver(() => { if (rev && !enTexto && ($('mesa').clientWidth !== W || $('mesa').clientHeight !== H)) medir(); }).observe(mesa);
 addEventListener('hashchange', segunDireccion);
 fetch('numeros/indice.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r; return r.json(); })
-  .then(l => { numeros = l; pintarInicio(); segunDireccion(); })
+  .then(l => { numeros = l; pintarInicio(); segunDireccion(); return fetch('numeros/proximo.json', {cache: 'no-cache'}).then(r => r.json()).then(pintarProximo).catch(() => {}); })
   .catch(() => { $('u-num').textContent = 'No se pudo cargar la revista. Revisa tu conexión y vuelve a abrirla.'; });
 }

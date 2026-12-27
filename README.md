@@ -9,6 +9,9 @@ Sitio estático publicado con GitHub Pages (rama `main`, carpeta `/docs`): https
 ## Regla de publicación
 Un número entra en `docs/` solo cuando el editor general da su ok para ese número. Las maquetas y los borradores no se suben a este repositorio.
 
+## Anunciar el próximo número
+`docs/numeros/proximo.json` muestra en el inicio una portada con "Próximamente" y su fecha; no se puede abrir. Solo va la portada, y solo con el ok del editor general. Para cambiar la fecha o la imagen se edita ese archivo. Sin anuncio, el archivo contiene `null`. `publicar_numero.py` lo retira solo cuando ese número se publica.
+
 ## Sumar un número
 1. Copiar `herramientas/ficha_n1.json` como `ficha_n2.json` y completar id, numero, tema, periodo, pagina_indice y contenido. Los títulos van iguales a los impresos. `"poema": true` conserva los versos y `"sin_texto": true` deja fuera del modo de letra grande los juegos y dibujos.
 2. `python3 herramientas/publicar_numero.py herramientas/ficha_n2.json Unidos_N02_digital.pdf --ok "fecha y mensaje del ok"`
