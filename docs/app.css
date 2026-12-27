@@ -28,6 +28,18 @@ h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.1;colo
 #inicio h1,#sec-todos h2,#sec-instalar h2{color:var(--mesa-tinta)}
 #inicio>footer a{color:inherit}
 .cabeza{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.apps{margin-left:auto;align-self:center}
+body .apps-icu-btn{min-height:44px;padding:8px 16px;border-radius:5px;border-color:#ffffff80;font:700 17px/1 "Alegreya Sans",sans-serif}
+body .apps-icu-btn svg{fill:currentColor;stroke:none}
+body .apps-icu-btn:hover{background:#ffffff1f}
+body .apps-icu{border-radius:5px;background:var(--papel);color:var(--tinta);font:18px/1.4 "Alegreya Sans",sans-serif}
+body .apps-icu::backdrop{background:#060c20b3}
+body .apps-icu h2{font-size:26px;padding:20px 20px 8px}
+body .apps-icu a{border-radius:4px}
+body .apps-icu a:hover,body .apps-icu a[aria-current]{background:color-mix(in srgb,var(--azul) 10%,transparent)}
+body .apps-icu a:focus-visible{outline:3px solid var(--oro);outline-offset:-3px}
+body .apps-icu span{font-size:16px;opacity:1;color:var(--suave)}
+body .apps-icu .cerrar{min-height:44px;border-radius:5px;border-color:currentColor;font:700 17px "Alegreya Sans",sans-serif}
 .marca{font:800 30px/1.2 Alegreya,Georgia,serif;letter-spacing:.04em}
 .ultimo{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:64px;align-items:center;padding-top:28px;padding-bottom:64px}
 .dicho p{font-weight:700;font-size:20px}
@@ -140,6 +152,7 @@ footer p{max-width:62ch;margin-bottom:8px}
 #aviso.ver{opacity:1}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){
+ .bajada{order:1;flex-basis:100%}
  .ultimo{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:18px;padding-bottom:48px}
  .ejemplar{width:min(74vw,320px);margin-inline:auto}.estante .ejemplar{width:100%}
  .dicho{text-align:center}.dicho .botones{justify-content:center}h1{margin:6px 0 20px}
