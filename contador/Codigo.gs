@@ -21,6 +21,9 @@ function instalar() {
 
 function libro_() { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILLA')); }
 
+// Google convierte la fecha escrita en la planilla en una fecha de verdad: se vuelve a leer como AAAA-MM-DD.
+function dia_(v, libro) { return v instanceof Date ? Utilities.formatDate(v, libro.getSpreadsheetTimeZone(), 'yyyy-MM-dd') : String(v); }
+
 function doPost(e) {
   let r;
   try {
@@ -36,11 +39,12 @@ function contar_(p) {
   const candado = LockService.getScriptLock();
   candado.waitLock(15000);
   try {
-    const hoja = libro_().getSheetByName('Lecturas');
+    const libro = libro_();
+    const hoja = libro.getSheetByName('Lecturas');
     const hoy = Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd');
     const filas = hoja.getDataRange().getValues();
     let i = filas.length - 1;
-    while (i > 0 && !(String(filas[i][0]) === hoy && filas[i][1] === p.numero)) i--;
+    while (i > 0 && !(dia_(filas[i][0], libro) === hoy && filas[i][1] === p.numero)) i--;
     if (i < 1) { hoja.appendRow([hoy, p.numero, 0, 0, 0]); i = filas.length; filas.push([hoy, p.numero, 0, 0, 0]); }
     hoja.getRange(i + 1, columna).setValue(Number(filas[i][columna - 1]) + 1);
     if (p.accion === 'lectura' && p.nuevo === true) hoja.getRange(i + 1, 4).setValue(Number(filas[i][3]) + 1);
@@ -60,5 +64,5 @@ function ver_(clave) {
     return {ok: false, error: 'clave'};
   }
   const filas = libro.getSheetByName('Lecturas').getDataRange().getValues().slice(1);
-  return {ok: true, filas: filas.map(f => ({fecha: String(f[0]), numero: f[1], lecturas: Number(f[2]), lectores: Number(f[3]), finales: Number(f[4])}))};
+  return {ok: true, filas: filas.map(f => ({fecha: dia_(f[0], libro), numero: f[1], lecturas: Number(f[2]), lectores: Number(f[3]), finales: Number(f[4])}))};
 }
