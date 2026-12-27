@@ -445,12 +445,12 @@ function ponerLetra(d) {
 }
 $('menos').onclick = () => ponerLetra(-2); $('mas').onclick = () => ponerLetra(2); ponerLetra(0);
 function ponerPapel(p) {
-  document.documentElement.dataset.papel = p; guardar('papel', p);
+  document.documentElement.dataset.papel = p; guardar('hoja', p);
   document.querySelectorAll('[data-papel]').forEach(b => b.matches('button') && b.setAttribute('aria-pressed', b.dataset.papel === p));
-  document.querySelector('meta[name=theme-color]').content = {crema: '#cbbca3', blanco: '#c9c8c4', noche: '#14110d'}[p];
+  document.querySelector('meta[name=theme-color]').content = p === 'noche' ? '#0b1226' : '#1b2d5a';
 }
 $('ajustes').addEventListener('click', e => { const b = e.target.closest('[data-papel]'); if (b) ponerPapel(b.dataset.papel); });
-ponerPapel(['blanco', 'noche'].includes(leer('papel')) ? leer('papel') : 'crema');
+ponerPapel(['crema', 'noche'].includes(leer('hoja')) ? leer('hoja') : 'blanco');
 
 /* ---------- Marcas ---------- */
 
