@@ -584,6 +584,7 @@ if (!matchMedia('(display-mode:standalone)').matches && !navigator.standalone) {
 
 /* ---------- Partida ---------- */
 
+$('aviso-contador').hidden = !contador;
 new ResizeObserver(() => { if (rev && !enTexto && ($('mesa').clientWidth !== W || $('mesa').clientHeight !== H)) medir(); }).observe(mesa);
 addEventListener('hashchange', segunDireccion);
 fetch('numeros/indice.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw r; return r.json(); })
