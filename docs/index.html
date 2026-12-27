@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Revista Unidos</title>
+<meta name="description" content="Lee la revista de la Iglesia Cristiana Unida: el último número y todos los anteriores.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cbbca3">
+<meta property="og:title" content="Revista Unidos">
+<meta property="og:description" content="La revista de la Iglesia Cristiana Unida, para hojearla en tu teléfono.">
+<meta property="og:image" content="https://gamalielplagges.github.io/revista-unidos/img/compartir.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="inicio">
+  <header class="cabeza"><span class="marca">UNIDOS</span><span>Revista de la Iglesia Cristiana Unida</span></header>
+  <section class="ultimo">
+    <button class="ejemplar" id="u-ejemplar" aria-label="Abrir la revista" hidden><img id="u-img" alt="" width="1100" height="1700"></button>
+    <div class="dicho">
+      <p id="u-num" role="status">Cargando la revista…</p>
+      <h1 id="u-tema">Unidos</h1>
+      <div class="botones">
+        <button class="lleno" id="u-leer" hidden>Leer la revista</button>
+        <button class="linea" id="u-seguir" hidden></button>
+      </div>
+    </div>
+  </section>
+  <main>
+    <section id="sec-contenido" class="pliego" hidden>
+      <h2>En este número</h2>
+      <ol class="contenido" id="u-contenido"></ol>
+    </section>
+    <section id="sec-todos" hidden>
+      <h2>Todos los números</h2>
+      <div class="estante" id="estante"></div>
+      <p class="nota">Cada trimestre se suma aquí el número nuevo, y los anteriores se quedan para volver a leerlos.</p>
+    </section>
+    <section id="sec-instalar" hidden>
+      <h2>Llévala en tu teléfono</h2>
+      <p id="instalar-texto"></p>
+      <button class="lleno" id="instalar" hidden>Instalar la app</button>
+    </section>
+  </main>
+  <footer>
+    <img src="img/logo.webp" alt="Iglesia Cristiana Unida" width="729" height="535">
+    <div>
+      <p class="lema">“un Señor, una fe, un bautismo”</p>
+      <p>Efesios 4:5</p>
+      <p>Para enviar tu artículo o testimonio, escribe a la comisión editorial por <a href="https://wa.me/56956470732">WhatsApp al +56 9 5647 0732</a>.</p>
+      <p>Distribución gratuita, prohibida su venta. Se permite reproducir los contenidos citando la fuente.</p>
+      <p>Esta app cuenta cuántas veces se abre cada número, sin guardar quién lo abre. <a href="#lecturas">Lecturas (editor)</a></p>
+    </div>
+  </footer>
+</div>
+
+<div id="editor" hidden>
+  <div class="pliego">
+    <button id="e-volver" class="linea">Volver a la revista</button>
+    <h1>Lecturas</h1>
+    <form id="e-form">
+      <label for="e-clave">Clave del editor</label>
+      <div class="botones"><input id="e-clave" type="password" autocomplete="current-password" required><button class="lleno">Ver lecturas</button></div>
+    </form>
+    <p id="e-estado" role="status"></p>
+    <div id="e-datos"></div>
+  </div>
+</div>
+
+<div id="lector" hidden>
+  <div class="barra">
+    <button id="cerrar" class="ico" aria-label="Volver a los números"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p><strong id="l-titulo"></strong><span id="l-pag" role="status"></span></p>
+    <button id="b-zoom" class="ico" aria-label="Acercar la página" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+    <button id="b-compartir" class="ico" aria-label="Compartir esta página"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7L12 3l4.5 4M5 12v8h14v-8"/></svg></button>
+  </div>
+  <div id="mesa" tabindex="0" role="group" aria-label="Revista. Usa las flechas para pasar las páginas.">
+    <div id="libro">
+      <div class="canto" id="canto-i"></div><div class="canto" id="canto-d"></div>
+      <div class="hoja izq" id="fija-i"><img alt=""></div>
+      <div class="hoja der" id="fija-d"><img alt=""><i class="sombra"></i></div>
+      <div class="hoja der" id="frente" hidden><img alt=""></div>
+      <div id="borde" hidden></div>
+      <div class="hoja" id="dorso" hidden><img alt=""><i class="pliegue"></i></div>
+      <i class="cinta" id="cinta" hidden></i>
+    </div>
+  </div>
+  <article id="lectura" hidden></article>
+  <nav class="abajo" aria-label="Controles de la revista">
+    <button id="b-indice" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h10M18 6h2M18 12h2M18 18h2"/></svg>Contenido</button>
+    <button id="ant"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Anterior</button>
+    <button id="sig"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>Siguiente</button>
+    <button id="b-marca" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Marcar</span></button>
+    <button id="b-letra" aria-expanded="false"><b>Aa</b>Letra</button>
+  </nav>
+  <div id="ajustes" hidden>
+    <button class="lleno" id="b-lectura">Leer con letra grande</button>
+    <div class="fila" id="f-letra"><span>Tamaño de la letra</span><button id="menos" aria-label="Achicar la letra">A−</button><button id="mas" aria-label="Agrandar la letra">A+</button></div>
+    <div class="fila" role="group" aria-label="Color del papel"><span>Papel</span><button data-papel="crema">Crema</button><button data-papel="blanco">Blanco</button><button data-papel="noche">Noche</button></div>
+  </div>
+  <aside id="panel" hidden aria-label="Contenido del número">
+    <div class="p-cab"><input type="search" id="buscar" placeholder="Buscar en este número" aria-label="Buscar en este número" enterkeyhint="search"><button id="p-cerrar" class="ico" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="p-cuerpo">
+      <div id="p-marcas"></div>
+      <ol class="contenido" id="p-contenido"></ol>
+      <h2>Páginas</h2>
+      <div id="p-minis"></div>
+      <a id="p-pdf" class="linea" hidden>Descargar el PDF</a>
+    </div>
+    <div id="p-res" hidden aria-live="polite"></div>
+  </aside>
+  <div id="aviso" role="status"></div>
+  <div id="texto" class="oculto"></div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+[
+ {
+  "id": "n1",
+  "numero": 1,
+  "tema": "Un mismo cuerpo",
+  "periodo": "Octubre – Diciembre 2026",
+  "contenido": [
+   {
+    "pagina": 2,
+    "seccion": "Saludo",
+    "titulo": "Bienvenidos a Unidos",
+    "autor": "Pr. Sebastián Valenzuela Concha"
+   },
+   {
+    "pagina": 4,
+    "seccion": "Editorial",
+    "titulo": "La unidad del cuerpo de Cristo",
+    "autor": "Editorial Unidos"
+   },
+   {
+    "pagina": 5,
+    "seccion": "Poema",
+    "titulo": "¿Qué tienes en tu mano?",
+    "autor": "Hna. Anita Sánchez de Cifuentes",
+    "poema": true
+   },
+   {
+    "pagina": 6,
+    "seccion": "Formación cristiana",
+    "titulo": "Conocer a Dios: la clave de una adoración verdadera",
+    "autor": "Pr. Julio de la Cruz"
+   },
+   {
+    "pagina": 8,
+    "seccion": "Formación cristiana",
+    "titulo": "No mires la apariencia",
+    "autor": "GPL."
+   },
+   {
+    "pagina": 9,
+    "seccion": "Niños en la iglesia",
+    "titulo": "Una iglesia para los niños",
+    "autor": "Hna. Francisca Suárez Castillo de Miranda"
+   },
+   {
+    "pagina": 10,
+    "seccion": "Familia",
+    "titulo": "Familias sanas para la gloria de Dios",
+    "autor": "Hno. Manuel Martínez"
+   },
+   {
+    "pagina": 11,
+    "seccion": "Mujeres de fe",
+    "titulo": "Susana: una enseñanza para nuestros hogares",
+    "autor": "Hna. Ana Lira de Plagges"
+   },
+   {
+    "pagina": 12,
+    "seccion": "Testimonio",
+    "titulo": "Dios de milagros",
+    "autor": "Hno. Jaime Alarcón"
+   },
+   {
+    "pagina": 13,
+    "seccion": "Avance de la obra",
+    "titulo": "Iglesia Cristiana Unida en Cipolletti",
+    "autor": "Río Negro, Argentina"
+   },
+   {
+    "pagina": 14,
+    "seccion": "Ministerio carcelario",
+    "titulo": "Evangelización carcelaria: un ministerio de amor y esperanza",
+    "autor": "Pr. Miguel Ormeño Salazar"
+   },
+   {
+    "pagina": 16,
+    "seccion": "Avance de la obra",
+    "titulo": "Iglesia Cristiana Unida en Mendoza",
+    "autor": "Las Heras, Argentina"
+   },
+   {
+    "pagina": 17,
+    "seccion": "Avance de la obra",
+    "titulo": "Iglesia Cristiana Unida en Isla de Maipo",
+    "autor": "Región Metropolitana"
+   },
+   {
+    "pagina": 18,
+    "seccion": "Actividades",
+    "titulo": "Sopa de letras y crucigrama bíblico",
+    "autor": "",
+    "sin_texto": true
+   },
+   {
+    "pagina": 19,
+    "seccion": "Concurso infantil",
+    "titulo": "Pinta y encuentra · Soluciones",
+    "autor": "",
+    "sin_texto": true
+   }
+  ],
+  "pagina_indice": 3,
+  "paginas": 20,
+  "proporcion": 1.5455,
+  "pdf": "Unidos_N01.pdf",
+  "version": 1,
+  "publicado": "2026-12-27"
+ }
+]
