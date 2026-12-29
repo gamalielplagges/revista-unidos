@@ -46,7 +46,7 @@ function barra() {
 }
 function iluminar(luz) {
   const nueva = $('luz-' + (capa ^= 1)), [a, b, c] = luz || ['#17243f', '#17243f', '#17243f'];
-  nueva.style.background = `linear-gradient(180deg,${a} 0,${b} 50%,${c} 100%)`;
+  nueva.style.cssText = `--a:${a};--b:${b};--c:${c}`;
   colorArriba = a; barra();
   nueva.classList.add('ver'); $('luz-' + (capa ^ 1)).classList.remove('ver');
 }
@@ -61,12 +61,18 @@ function ponerAlFrente(i) {
   $('s-fecha').hidden = !!t.contenido;
   iluminar(t.luz);
 }
+// En el celular las tapas se deslizan; en computador están las dos a la vista y crece la elegida.
+function traer(i) {
+  const v = $('vitrina');
+  if (v.scrollWidth > v.clientWidth + 40) v.children[i].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+  else ponerAlFrente(i);
+}
 function segundaTapa(t, imagen) {
   tapas[1] = t;
   const b = $('s-ejemplar');
   $('s-img').src = imagen; $('s-franja').hidden = !!t.contenido;
   b.setAttribute('aria-label', t.contenido ? `Ver el N.º ${t.numero}` : `Ver el anuncio del N.º ${t.numero}, próximamente`);
-  b.onclick = () => alFrente === 1 && t.contenido ? ir(t, 1) : b.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+  b.onclick = () => alFrente === 1 && t.contenido ? ir(t, 1) : traer(1);
   b.hidden = false;
 }
 $('vitrina').addEventListener('scroll', () => {
@@ -79,7 +85,7 @@ function pintarInicio() {
   if (!n) { $('u-num').textContent = 'Pronto estará aquí el primer número.'; return; }
   $('u-img').src = ruta(n, 'p01.webp');
   $('u-ejemplar').hidden = false;
-  $('u-ejemplar').onclick = () => alFrente ? $('u-ejemplar').scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}) : ir(n, 1);
+  $('u-ejemplar').onclick = () => alFrente ? traer(0) : ir(n, 1);
   tapas = [n]; ponerAlFrente(0);
   if (numeros[1]) segundaTapa(numeros[1], ruta(numeros[1], 'p01.webp'));
   const [id, p] = (leer('ultima') || '').split('-');

@@ -41,7 +41,7 @@ body .apps-icu a:focus-visible{outline:3px solid var(--oro);outline-offset:-3px}
 body .apps-icu span{font-size:16px;opacity:1;color:var(--suave)}
 body .apps-icu .cerrar{min-height:44px;border-radius:5px;border-color:currentColor;font:700 17px "Alegreya Sans",sans-serif}
 .marca{font:800 30px/1.2 Alegreya,Georgia,serif;letter-spacing:.04em}
-.luz{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity .6s;pointer-events:none}
+.luz{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity .6s;pointer-events:none;background:linear-gradient(180deg,var(--a) 0,var(--b) 50%,var(--c) 100%)}
 .luz.ver{opacity:1}
 :root[data-papel=noche] .luz::after{content:"";position:absolute;inset:0;background:#0009}
 body .apps .apps-icu-btn{background:#ffffff26;border-color:#ffffff59}
@@ -162,8 +162,15 @@ footer p{max-width:62ch;margin-bottom:8px}
 #aviso.ver{opacity:1}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer img{align-self:center}
 @media(min-width:761px){
- .vitrina{margin:0 0 -40px -70px;padding:14px 60px 84px 70px;scroll-padding-left:70px;-webkit-mask:linear-gradient(var(--v),#000 calc(100% - 34px),#0000);mask:linear-gradient(var(--v),#000 calc(100% - 34px),#0000)}
- .vitrina:not(.segunda) .franja{text-align:left;padding-left:14px}
+ .luz{background:linear-gradient(168deg in oklab,color-mix(in oklab,var(--a) 62%,var(--b)),var(--b) 78%,var(--c))}
+ @supports(color:oklch(from red l c h)){.luz{--m:oklch(from var(--b) l calc(c + .022) h);background:
+  radial-gradient(95% 120% at 0 0 in oklab,color-mix(in oklab,var(--a) 85%,#0000),color-mix(in oklab,var(--a) 48%,#0000) 35%,color-mix(in oklab,var(--a) 14%,#0000) 70%,#0000),
+  linear-gradient(180deg in oklab,var(--m),oklch(from var(--m) calc(l - .1) c h))}}
+ .ultimo{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:60px}
+ .vitrina{overflow:visible;-webkit-mask:none;mask:none;margin:0;padding:14px 0 10px;gap:36px;align-items:flex-end}
+ .vitrina .ejemplar{width:auto;flex:1 1 0;max-width:390px;transition:flex-grow .45s}
+ .vitrina:not(.segunda) #u-ejemplar,.segunda #s-ejemplar{flex-grow:1.65}
+ .vitrina .franja{font-size:clamp(14px,1.45vw,20px)}
 }
 @media(max-width:760px){
  .bajada{order:1;flex-basis:100%}
