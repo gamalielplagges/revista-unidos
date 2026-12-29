@@ -3,5 +3,10 @@
  "tema": "Una misma esperanza",
  "periodo": "Enero – Marzo 2027",
  "fecha": "2027-01-16",
- "portada": "proximo-n2.webp"
+ "portada": "proximo-n2.webp",
+ "luz": [
+  "#1b3f75",
+  "#956023",
+  "#7f5c1f"
+ ]
 }

@@ -104,6 +104,11 @@
   "proporcion": 1.5455,
   "pdf": "Unidos_N01.pdf",
   "version": 1,
-  "publicado": "2026-12-27"
+  "publicado": "2026-12-27",
+  "luz": [
+   "#8c6256",
+   "#487277",
+   "#46747d"
+  ]
  }
 ]

@@ -35,14 +35,52 @@ function listaContenido(ol, n) {
   }));
 }
 
+// Luz de la portada: el fondo toma los colores de la tapa que está al frente.
+const meses = p => p.replace(' – ', ' a ').toLowerCase();
+let alFrente = 0, tapas = [], capa = 0, colorInicio = '#17243f';
+// la barra del teléfono acompaña: en el inicio, el color de arriba; en el lector, el azul
+function barra() {
+  const noche = document.documentElement.dataset.papel === 'noche';
+  document.querySelector('meta[name=theme-color]').content = noche ? '#0b1226' : $('inicio').hidden ? '#17243f' : colorInicio;
+}
+function iluminar(luz) {
+  const nueva = $('luz-' + (capa ^= 1)), [a, b, c] = luz || ['#17243f', '#17243f', '#17243f'];
+  nueva.style.background = `linear-gradient(180deg,${a} 0,${b} 50%,${c} 100%)`;
+  colorInicio = a; barra();
+  nueva.classList.add('ver'); $('luz-' + (capa ^ 1)).classList.remove('ver');
+}
+function ponerAlFrente(i) {
+  const t = tapas[i]; if (!t) return;
+  alFrente = i; $('vitrina').classList.toggle('segunda', i > 0);
+  $('u-num').textContent = `N.º ${t.numero}, ${meses(t.periodo)}`;
+  $('u-tema').textContent = t.tema;
+  $('u-leer').hidden = !t.contenido;                 // un número anunciado no se abre
+  $('u-leer').onclick = () => ir(t, 1);
+  $('u-seguir').classList.toggle('no', i > 0);
+  $('s-fecha').hidden = !!t.contenido;
+  iluminar(t.luz);
+}
+function segundaTapa(t, imagen) {
+  tapas[1] = t;
+  const b = $('s-ejemplar');
+  $('s-img').src = imagen; $('s-franja').hidden = !!t.contenido;
+  b.setAttribute('aria-label', t.contenido ? `Ver el N.º ${t.numero}` : `Ver el anuncio del N.º ${t.numero}, próximamente`);
+  b.onclick = () => alFrente === 1 && t.contenido ? ir(t, 1) : b.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+  b.hidden = false;
+}
+$('vitrina').addEventListener('scroll', () => {
+  const v = $('vitrina'), i = tapas.length > 1 && v.scrollLeft > (v.scrollWidth - v.clientWidth) / 2 ? 1 : 0;
+  if (i !== alFrente) ponerAlFrente(i);
+}, {passive: true});
+
 function pintarInicio() {
   const n = numeros[0];
   if (!n) { $('u-num').textContent = 'Pronto estará aquí el primer número.'; return; }
-  $('u-num').textContent = nombre(n);
-  $('u-tema').textContent = n.tema;
   $('u-img').src = ruta(n, 'p01.webp');
-  $('u-leer').hidden = $('u-ejemplar').hidden = false;
-  $('u-leer').onclick = $('u-ejemplar').onclick = () => ir(n, 1);
+  $('u-ejemplar').hidden = false;
+  $('u-ejemplar').onclick = () => alFrente ? $('u-ejemplar').scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}) : ir(n, 1);
+  tapas = [n]; ponerAlFrente(0);
+  if (numeros[1]) segundaTapa(numeros[1], ruta(numeros[1], 'p01.webp'));
   const [id, p] = (leer('ultima') || '').split('-');
   const previo = numeros.find(x => x.id === id);
   $('u-seguir').hidden = !(previo && +p > 1);
@@ -65,14 +103,10 @@ function pintarInicio() {
 // Portada anunciada: se ve, pero no se abre. Desaparece sola cuando ese número entra en la lista.
 function pintarProximo(x) {
   if (!x || numeros.some(n => n.numero >= x.numero)) return;
-  $('x-img').src = 'numeros/' + x.portada;
-  $('x-img').alt = `Portada del N.º ${x.numero}`;
-  $('x-tema').textContent = x.tema;
-  $('x-num').textContent = `N.º ${x.numero} · ${x.periodo}`;
   const dia = new Date(x.fecha + 'T12:00:00');
-  $('x-fecha').hidden = dia < Date.now() - 432e5;   // pasado el día, ya no se anuncia la fecha
-  $('x-fecha').textContent = 'Se publica el ' + dia.toLocaleDateString('es', {weekday: 'long', day: 'numeric', month: 'long'}).replace(',', '');
-  $('sec-proximo').hidden = false;
+  $('s-fecha').textContent = dia < Date.now() - 432e5 ? 'Próximamente'   // pasado el día, ya no se anuncia la fecha
+    : 'Se publica el ' + dia.toLocaleDateString('es', {weekday: 'long', day: 'numeric', month: 'long'}).replace(',', '');
+  segundaTapa(x, 'numeros/' + x.portada);
 }
 
 /* ---------- Direcciones: #n1-p6, #lecturas ---------- */
@@ -92,7 +126,7 @@ function segunDireccion() {
 
 function abrir(n, p) {
   rev = n;
-  $('inicio').hidden = $('editor').hidden = true; $('lector').hidden = false;
+  $('inicio').hidden = $('editor').hidden = true; $('lector').hidden = false; barra();
   document.documentElement.style.overflow = 'hidden';
   $('l-titulo').textContent = `Unidos N.º ${n.numero} · ${n.tema}`;
   listaContenido($('p-contenido'), n);
@@ -120,7 +154,7 @@ function abrir(n, p) {
 function cerrar() {
   cancelAnimationFrame(cuadro); giro = null; rev = null;
   clearTimeout(empezarLectura.t);
-  $('lector').hidden = true; $('inicio').hidden = false; ajustes(false);
+  $('lector').hidden = true; $('inicio').hidden = false; barra(); ajustes(false);
   document.documentElement.style.overflow = '';
   pintarInicio();
 }
@@ -460,7 +494,7 @@ $('menos').onclick = () => ponerLetra(-2); $('mas').onclick = () => ponerLetra(2
 function ponerPapel(p) {
   document.documentElement.dataset.papel = p; guardar('hoja', p);
   document.querySelectorAll('[data-papel]').forEach(b => b.matches('button') && b.setAttribute('aria-pressed', b.dataset.papel === p));
-  document.querySelector('meta[name=theme-color]').content = p === 'noche' ? '#0b1226' : '#17243f';
+  barra();
 }
 $('ajustes').addEventListener('click', e => { const b = e.target.closest('[data-papel]'); if (b) ponerPapel(b.dataset.papel); });
 ponerPapel(['crema', 'noche'].includes(leer('hoja')) ? leer('hoja') : 'blanco');

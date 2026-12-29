@@ -12,6 +12,7 @@ from datetime import date
 from PIL import Image
 from compartir import compartir
 from extraer_texto import articulos
+from luz import luz
 
 CAMPOS = {"id", "numero", "tema", "periodo", "contenido"}
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -55,6 +56,7 @@ with tempfile.TemporaryDirectory() as t:
     arts = articulos(a.pdf, ficha["contenido"], ficha.get("pagina_indice"))
     (nueva / "articulos.json").write_text(json.dumps(arts, ensure_ascii=False, indent=0), "utf-8")
     shutil.copy(a.pdf, nueva / f"Unidos_N{ficha['numero']:02}.pdf")
+    ficha["luz"] = luz(nueva / "g01.webp")  # colores del fondo del inicio
     version = (anterior or {}).get("version", 0) + 1
     # cada versión va en su carpeta, para que nadie vea páginas viejas guardadas en su teléfono
     shutil.copytree(nueva, numeros / f"{ficha['id']}-v{version}")

@@ -23,9 +23,13 @@
 </head>
 <body>
 <div id="inicio">
+  <div class="luz" id="luz-0"></div><div class="luz" id="luz-1"></div>
   <header class="cabeza"><span class="marca">UNIDOS</span><span class="bajada">Revista de la Iglesia Cristiana Unida</span><span class="apps" data-apps-icu></span></header>
   <section class="ultimo">
-    <button class="ejemplar" id="u-ejemplar" aria-label="Abrir la revista" hidden><img id="u-img" alt="" width="1100" height="1700"></button>
+    <div class="vitrina" id="vitrina">
+      <button class="ejemplar" id="u-ejemplar" aria-label="Abrir la revista" hidden><img id="u-img" alt="" width="1100" height="1700"></button>
+      <button class="ejemplar" id="s-ejemplar" hidden><img id="s-img" alt="" width="1100" height="1700"><b class="franja" id="s-franja" hidden>Próximamente</b></button>
+    </div>
     <div class="dicho">
       <p id="u-num" role="status">Cargando la revista…</p>
       <h1 id="u-tema">Unidos</h1>
@@ -33,17 +37,10 @@
         <button class="lleno" id="u-leer" hidden>Leer la revista</button>
         <button class="linea" id="u-seguir" hidden></button>
       </div>
+      <p class="fecha" id="s-fecha" hidden></p>
     </div>
   </section>
   <main>
-    <section id="sec-proximo" class="proximo" hidden>
-      <span class="ejemplar"><img id="x-img" alt="" width="800" height="1236"><b class="franja">Próximamente</b></span>
-      <div>
-        <h2 id="x-tema"></h2>
-        <p id="x-num"></p>
-        <p class="fecha" id="x-fecha"></p>
-      </div>
-    </section>
     <section id="sec-contenido" class="pliego" hidden>
       <h2>En este número</h2>
       <ol class="contenido" id="u-contenido"></ol>
