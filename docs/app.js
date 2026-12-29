@@ -37,16 +37,17 @@ function listaContenido(ol, n) {
 
 // Luz de la portada: el fondo toma los colores de la tapa que está al frente.
 const meses = p => p.replace(' – ', ' a ').toLowerCase();
-let alFrente = 0, tapas = [], capa = 0, colorInicio = '#17243f';
-// la barra del teléfono acompaña: en el inicio, el color de arriba; en el lector, el azul
+let alFrente = 0, tapas = [], capa = 0, colorArriba = '#17243f';
+// la barra del teléfono acompaña con el color de arriba (de noche, oscurecido igual que el fondo)
 function barra() {
   const noche = document.documentElement.dataset.papel === 'noche';
-  document.querySelector('meta[name=theme-color]').content = noche ? '#0b1226' : $('inicio').hidden ? '#17243f' : colorInicio;
+  document.querySelector('meta[name=theme-color]').content = !noche ? colorArriba
+    : '#' + colorArriba.match(/\w\w/g).map(v => Math.round(parseInt(v, 16) * .4).toString(16).padStart(2, '0')).join('');
 }
 function iluminar(luz) {
   const nueva = $('luz-' + (capa ^= 1)), [a, b, c] = luz || ['#17243f', '#17243f', '#17243f'];
   nueva.style.background = `linear-gradient(180deg,${a} 0,${b} 50%,${c} 100%)`;
-  colorInicio = a; barra();
+  colorArriba = a; barra();
   nueva.classList.add('ver'); $('luz-' + (capa ^ 1)).classList.remove('ver');
 }
 function ponerAlFrente(i) {
@@ -126,9 +127,9 @@ function segunDireccion() {
 
 function abrir(n, p) {
   rev = n;
-  $('inicio').hidden = $('editor').hidden = true; $('lector').hidden = false; barra();
+  $('inicio').hidden = $('editor').hidden = true; $('lector').hidden = false; iluminar(n.luz);
   document.documentElement.style.overflow = 'hidden';
-  $('l-titulo').textContent = `Unidos N.º ${n.numero} · ${n.tema}`;
+  $('l-titulo').textContent = `N.º ${n.numero} · ${n.tema}`;
   listaContenido($('p-contenido'), n);
   $('p-minis').replaceChildren(...Array.from({length: n.paginas}, (_, i) => {
     const b = el('button'), im = el('img');
@@ -154,7 +155,7 @@ function abrir(n, p) {
 function cerrar() {
   cancelAnimationFrame(cuadro); giro = null; rev = null;
   clearTimeout(empezarLectura.t);
-  $('lector').hidden = true; $('inicio').hidden = false; barra(); ajustes(false);
+  $('lector').hidden = true; $('inicio').hidden = false; ajustes(false);
   document.documentElement.style.overflow = '';
   pintarInicio();
 }
